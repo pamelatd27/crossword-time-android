@@ -10447,10 +10447,10 @@ function generatePuzzle(words, seed, tier, pictureMix = true) {
 const RACK_SIZE = 7;
 const MAX_HINTS = 3;
 const DIFFICULTIES = {
-  easy: { tier: 0, skill: 0.4, given: 0.5, simple: true, label: 'Easy' },
-  medium: { tier: 1, skill: 0.65, given: 0.32, label: 'Medium' },
-  hard: { tier: 2, skill: 0.82, given: 0.25, label: 'Hard' },
-  expert: { tier: 3, skill: 0.92, given: 0.18, label: 'Expert' },
+  easy: { tier: 0, lettersPerTurn: 2, given: 0.5, simple: true, label: 'Easy' },
+  medium: { tier: 1, lettersPerTurn: 4, given: 0.32, label: 'Medium' },
+  hard: { tier: 2, lettersPerTurn: 6, given: 0.25, label: 'Hard' },
+  expert: { tier: 3, lettersPerTurn: 8, given: 0.18, label: 'Expert' },
 };
 
 function newGame(words, opts, version = 7) {
@@ -10470,12 +10470,10 @@ function newGame(words, opts, version = 7) {
     difficulty: DIFFICULTIES[opts.difficulty] ? opts.difficulty : 'medium',
     daily: opts.daily || '',
     mode: opts.mode === 'solo' ? 'solo' : 'ai',
-    skill: diff.skill,
     puzzle,
     locked: new Array(puzzle.cells.length).fill(0), // 0 open, 1 player, 2 opponent, 3 given at start, 4 revealed after giving up
     done: new Array(puzzle.entries.length).fill(0), // completed entry owner
     rack: [],
-    aiRack: [],
     pendingOrder: [],
     pending: {}, // cell index -> letter tentatively placed this turn
     selected: null, // selected rack index
@@ -10488,7 +10486,7 @@ function newGame(words, opts, version = 7) {
     rng: createRng((Math.imul(opts.seed | 0, 2246822519) + 99) >>> 0),
   };
   prefill(st, diff.given);
-  drawTiles(st, 'rack');
+  drawTiles(st);
   return st;
 }
 
@@ -10537,7 +10535,7 @@ function unsolvedCount(st) {
 }
 
 // Draw letters from the multiset of still-unsolved letters, excluding letters already held.
-function drawTiles(st, which) {
+function availableLetters(st) {
   const counts = {};
   for (const i of unsolvedIdx(st)) {
     const ch = st.puzzle.cells[i].ch;
@@ -10547,12 +10545,16 @@ function drawTiles(st, which) {
     if (counts[ch] > 0) counts[ch]--;
   };
   st.rack.forEach(sub);
-  st.aiRack.forEach(sub);
   Object.values(st.pending).forEach(sub);
   const bag = [];
   for (const ch of Object.keys(counts)) for (let k = 0; k < counts[ch]; k++) bag.push(ch);
   shuffleInPlace(st.rng, bag);
-  const rack = st[which];
+  return bag;
+}
+
+function drawTiles(st) {
+  const bag = availableLetters(st);
+  const rack = st.rack;
   while (rack.length < RACK_SIZE && bag.length) rack.push(bag.pop());
 }
 
@@ -10660,7 +10662,7 @@ function submit(st) {
   st.selected = null;
   if (!keys.length) {
     st.rack = [];
-    drawTiles(st, 'rack');
+    drawTiles(st);
     if (st.mode === 'ai') st.turn = 'ai';
     return { type: 'pass', correct: 0, wrong: 0, points: 0, completed: [], over: false, correctCells: [], wrongs: [] };
   }
@@ -10687,7 +10689,7 @@ function submit(st) {
   st.scores.p += points;
   const over = finishIfOver(st);
   if (!over) {
-    drawTiles(st, 'rack');
+    drawTiles(st);
     if (st.mode === 'ai') st.turn = 'ai';
   }
   return { type: 'submit', correct, wrong, points, completed, over, correctCells, wrongs };
@@ -10747,18 +10749,12 @@ function finishGiveUp(st) {
 
 function aiTurn(st) {
   if (st.over || st.turn !== 'ai') return null;
-  st.aiRack = [];
-  drawTiles(st, 'aiRack');
-  const tiles = st.aiRack.slice();
-  st.aiRack = [];
-  let placed = 0;
-  let missed = 0;
-  for (const tile of tiles) {
+  const bag = availableLetters(st);
+  const placed = Math.min(DIFFICULTIES[st.difficulty].lettersPerTurn, unsolvedCount(st));
+  for (let n = 0; n < placed; n++) {
+    // Keep held tiles playable. Only use a rack letter when every open letter is held.
+    const tile = bag.length ? bag.pop() : st.rack.pop();
     const cands = unsolvedIdx(st).filter((i) => st.puzzle.cells[i].ch === tile);
-    if (!cands.length || st.rng() >= st.skill) {
-      missed++;
-      continue;
-    }
     let top = -1;
     let pool = [];
     for (const i of cands) {
@@ -10770,7 +10766,6 @@ function aiTurn(st) {
     }
     const choice = pool[Math.floor(st.rng() * pool.length)];
     st.locked[choice] = 2;
-    placed++;
   }
   const completed = sweepCompleted(st, 2);
   const points = placed + bonusFor(st, completed);
@@ -10778,9 +10773,9 @@ function aiTurn(st) {
   const over = finishIfOver(st);
   if (!over) {
     st.turn = 'player';
-    drawTiles(st, 'rack');
+    drawTiles(st);
   }
-  return { placed, missed, points, completed, over };
+  return { placed, points, completed, over };
 }
 
 // ---- persistence -------------------------------------------------------------------------
@@ -10794,7 +10789,6 @@ function serialize(st) {
     daily: st.daily,
     mode: st.mode,
     rack: st.rack,
-    aiRack: st.aiRack,
     pending: st.pending,
     pendingOrder: st.pendingOrder.slice(),
     locked: st.locked,
@@ -11323,7 +11317,6 @@ function restore(words, d, onReplaced) {
     st.locked = d.locked.slice();
     st.done = Array.isArray(d.done) && d.done.length === st.done.length ? d.done.slice() : st.done;
     st.rack = Array.isArray(d.rack) ? d.rack.slice() : [];
-    st.aiRack = [];
     st.pending = d.pending && typeof d.pending === 'object' ? { ...d.pending } : {};
     // Earlier saves contain pending squares but no placement history.
     const pendingCells = Object.keys(st.pending).map(Number);
@@ -12983,7 +12976,7 @@ function startApp(words, dances, moves) {
     return sheetBox(mode === 'solo' ? 'Solo puzzle' : 'Choose difficulty',
       h('div', { class: 'list' },
         Object.keys(DIFFICULTIES).map((k) => h('button', { class: 'btn big', onclick: () => begin({ seed: seed(), difficulty: k, mode }) },
-          DIFFICULTIES[k].label, h('small', null, mode === 'solo' ? ['Small', 'Medium', 'Large', 'Largest'][DIFFICULTIES[k].tier] + ' grid' : 'Opponent skill ' + Math.round(DIFFICULTIES[k].skill * 100) + '%')))));
+          DIFFICULTIES[k].label, h('small', null, mode === 'solo' ? ['Small', 'Medium', 'Large', 'Largest'][DIFFICULTIES[k].tier] + ' grid' : DIFFICULTIES[k].lettersPerTurn + ' letters per opponent turn')))));
   }
 
   function howSheet() {
@@ -12991,7 +12984,7 @@ function startApp(words, dances, moves) {
       h('p', null, 'Fill the grid. Some letters are already filled in to get you started. Each clue square points (▸ across or ▾ down) to the answer that starts in the next square.'),
       h('p', null, h('b', null, 'Your turn. '), 'Drag a letter tile onto an empty white square, or tap a tile then tap a square to place it. Tap a placed tile to return it to your rack. Recall takes back your last placed letter, one tap at a time. Place as many as you like, then press Submit. Correct letters lock in (1 point each); wrong ones return to your rack.'),
       h('p', null, h('b', null, 'Bonuses. '), 'Completing a word scores its length in extra points. Finishing two or more words in one turn adds 3 more.'),
-      h('p', null, h('b', null, 'Opponent. '), 'After you submit, the opponent plays its own turn. Whoever has the most points when the grid is full wins.'),
+      h('p', null, h('b', null, 'Opponent. '), 'After you submit or pass, the opponent places the number of correct letters shown for your difficulty. If fewer squares remain, it fills them all. Whoever has the most points when the grid is full wins.'),
       h('p', null, h('b', null, 'Help. '), 'Hint highlights a tile and a square that match (3 per game). Pass swaps your tiles and skips your turn. Games save automatically.'),
       h('p', null, h('b', null, 'Give up. '), 'Tap the flag at the top of the game screen to give up: the remaining squares fill in with the right letters and the game counts as a loss.')));
   }
