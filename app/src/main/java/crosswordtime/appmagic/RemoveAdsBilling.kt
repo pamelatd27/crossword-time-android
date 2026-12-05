@@ -178,6 +178,6 @@ internal class RemoveAdsBilling(
     }
 
     companion object {
-        private const val PRODUCT_ID = "remove_ads"
+        private const val PRODUCT_ID = "remove_ads277"
     }
 }
