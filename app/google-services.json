@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "493643476663",
+    "project_id": "crossword-time-79f31",
+    "storage_bucket": "crossword-time-79f31.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:493643476663:android:f6139e02866530365e2732",
+        "android_client_info": {
+          "package_name": "crosswordtime.magicapp"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyACtXwP89crxLsQwlv6q4fG2B61ueuEfsk"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

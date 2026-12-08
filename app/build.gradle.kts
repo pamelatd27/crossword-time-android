@@ -1,6 +1,7 @@
 
 plugins {
     alias(libs.plugins.android.application)
+    id("com.google.gms.google-services") version "4.4.4"
 }
 
 val sampleAdMobAppId = "ca-app-pub-3940256099942544~3347511713"
@@ -19,7 +20,7 @@ android {
         applicationId = "crosswordtime.magicapp"
         minSdk = 24
         targetSdk = 36
-        versionCode = providers.gradleProperty("playVersionCode").orElse("11").get().toInt()
+        versionCode = providers.gradleProperty("playVersionCode").orElse("12").get().toInt()
         versionName = "1.1"
 
         testInstrumentationRunner =
@@ -61,6 +62,8 @@ kotlin {
 }
 
 dependencies {
+    implementation(platform("com.google.firebase:firebase-bom:34.6.0"))
+    implementation("com.google.firebase:firebase-analytics")
     implementation("com.android.billingclient:billing:9.0.0")
     implementation("com.google.android.gms:play-services-ads:24.9.0")
     implementation("com.google.android.ump:user-messaging-platform:3.2.0")
