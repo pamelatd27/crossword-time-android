@@ -5,7 +5,7 @@ plugins {
 }
 
 val sampleAdMobAppId = "ca-app-pub-3940256099942544~3347511713"
-val sampleBannerId = "ca-app-pub-3940256099942544/6300978111"
+val sampleBannerId = "ca-app-pub-3940256099942544/9214589741"
 val releaseAdMobAppId = providers.gradleProperty("adMobAppId").orElse("").get().trim()
 val releaseBannerId = providers.gradleProperty("adMobBannerId").orElse("").get().trim()
 require(releaseAdMobAppId.isEmpty() == releaseBannerId.isEmpty()) {
