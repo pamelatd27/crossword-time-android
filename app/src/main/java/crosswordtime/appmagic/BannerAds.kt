@@ -5,7 +5,6 @@ import android.os.Handler
 import android.os.Looper
 import android.util.Log
 import android.view.Gravity
-import android.view.View
 import android.widget.FrameLayout
 import com.google.android.gms.ads.AdListener
 import com.google.android.gms.ads.AdRequest
@@ -31,6 +30,18 @@ internal class BannerAds(private val activity: MainActivity, private val contain
     private var resumed = false
     private var mayShowAds = false
     private var banner: AdView? = null
+    private var loaded = false
+    private var requests = 0
+    private var impressions = 0
+    private var lastError: String? = null
+    private val loadTimeout = Runnable {
+        if (banner != null && !loaded && resumed && !closed) {
+            lastError = "No response from the ad SDK after 90 seconds"
+            track("banner_load_timeout")
+            removeBanner()
+            scheduleRetry()
+        }
+    }
     private var retryDelay = INITIAL_DELAY
     private var retryPending = false
     private val retry = Runnable {
@@ -40,12 +51,41 @@ internal class BannerAds(private val activity: MainActivity, private val contain
 
     init {
         // Measure the available width after system insets, even before the first ad.
-        container.visibility = View.INVISIBLE
         container.addOnLayoutChangeListener { _, left, _, right, _, oldLeft, _, oldRight, _ ->
             if (right - left != oldRight - oldLeft) {
                 removeBanner()
                 loadIfAllowed()
             }
+        }
+    }
+
+    fun status(ownership: RemoveAdsBilling.Ownership): String {
+        val unit = BuildConfig.ADMOB_BANNER_ID
+        val mode = when {
+            unit.isBlank() -> "Missing ad unit"
+            unit.startsWith("ca-app-pub-3940256099942544/") -> "Google demo unit"
+            else -> "Production unit ending in ${unit.takeLast(4)}"
+        }
+        val state = when {
+            ownership == RemoveAdsBilling.Ownership.OWNED -> "Ad-free purchase active"
+            ownership == RemoveAdsBilling.Ownership.UNKNOWN -> "Waiting for Google Play purchase check"
+            unit.isBlank() -> "Missing configuration"
+            container.width == 0 -> "Waiting for screen layout"
+            checkingConsent -> "Checking privacy settings"
+            retryPending -> "Retry scheduled"
+            !consent.canRequestAds() -> "Privacy SDK has not cleared ad requests"
+            !initialized -> "Starting ad SDK"
+            loaded -> "Loaded (${container.width} × ${container.height} px)"
+            banner != null -> "Waiting for ad response"
+            else -> "Waiting to request an ad"
+        }
+        return buildString {
+            appendLine("Version code ${BuildConfig.VERSION_CODE} · ${BuildConfig.BUILD_TYPE}")
+            appendLine(mode)
+            appendLine()
+            appendLine(state)
+            append("Load attempts: $requests · Impressions: $impressions")
+            lastError?.let { append("\n\nLast error: $it") }
         }
     }
 
@@ -85,6 +125,7 @@ internal class BannerAds(private val activity: MainActivity, private val contain
         checkingConsent = false
         if (closed) return
         if (error != null) {
+            lastError = "Privacy SDK ${error.errorCode} — ${error.message}"
             Log.w(TAG, "Consent error ${error.errorCode}: ${error.message}")
             track("banner_consent_failed", error.errorCode)
         }
@@ -133,23 +174,27 @@ internal class BannerAds(private val activity: MainActivity, private val contain
         view.adListener = object : AdListener() {
             override fun onAdLoaded() {
                 if (banner !== view) return
+                handler.removeCallbacks(loadTimeout)
+                loaded = true
                 retryDelay = INITIAL_DELAY
-                container.visibility = View.VISIBLE
                 track("banner_loaded")
             }
 
             override fun onAdFailedToLoad(error: LoadAdError) {
                 if (banner !== view) return
+                lastError = "${error.domain} ${error.code} — ${error.message}"
                 Log.w(TAG, "Banner error ${error.domain}/${error.code}: ${error.message}")
                 track("banner_load_failed", error.code, error.domain)
                 // A visible banner can still refresh through the SDK.
-                if (container.visibility == View.VISIBLE) return
+                if (loaded) return
                 removeBanner()
                 scheduleRetry()
             }
 
             override fun onAdImpression() {
-                if (banner === view) track("banner_impression")
+                if (banner !== view) return
+                impressions++
+                track("banner_impression")
             }
         }
         banner = view
@@ -161,6 +206,8 @@ internal class BannerAds(private val activity: MainActivity, private val contain
                 Gravity.CENTER,
             ),
         )
+        requests++
+        handler.postDelayed(loadTimeout, LOAD_TIMEOUT_MS)
         track("banner_request")
         view.loadAd(AdRequest.Builder().build())
     }
@@ -187,7 +234,8 @@ internal class BannerAds(private val activity: MainActivity, private val contain
     }
 
     private fun removeBanner() {
-        container.visibility = View.INVISIBLE
+        handler.removeCallbacks(loadTimeout)
+        loaded = false
         val view = banner ?: return
         banner = null
         container.removeView(view)
@@ -196,11 +244,13 @@ internal class BannerAds(private val activity: MainActivity, private val contain
 
     fun pause() {
         resumed = false
+        handler.removeCallbacks(loadTimeout)
         banner?.pause()
     }
 
     fun resume() {
         resumed = true
+        if (banner != null && !loaded) handler.postDelayed(loadTimeout, LOAD_TIMEOUT_MS)
         banner?.resume()
         loadIfAllowed()
     }
@@ -214,5 +264,6 @@ internal class BannerAds(private val activity: MainActivity, private val contain
     private companion object {
         const val TAG = "CrosswordBanner"
         const val INITIAL_DELAY = 30_000L
+        const val LOAD_TIMEOUT_MS = 90_000L
     }
 }

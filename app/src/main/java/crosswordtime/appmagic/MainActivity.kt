@@ -55,7 +55,7 @@ class MainActivity : AppCompatActivity() {
         game.webViewClient = WebViewClient()
         game.loadUrl("file:///android_asset/index.html")
 
-        val banner = FrameLayout(this).apply { visibility = View.GONE }
+        val banner = FrameLayout(this)
         root.addView(banner, LinearLayout.LayoutParams(
             LinearLayout.LayoutParams.MATCH_PARENT,
             LinearLayout.LayoutParams.WRAP_CONTENT,
@@ -96,6 +96,14 @@ class MainActivity : AppCompatActivity() {
                 ads.showPrivacyOptions()
                 true
             }
+        }
+        popup.menu.add(R.string.banner_status).setOnMenuItemClickListener {
+            AlertDialog.Builder(this)
+                .setTitle(R.string.banner_status)
+                .setMessage(ads.status(ownership))
+                .setPositiveButton(android.R.string.ok, null)
+                .show()
+            true
         }
         popup.show()
     }
