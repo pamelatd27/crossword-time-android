@@ -59,6 +59,12 @@ class MainActivity : AppCompatActivity() {
             ) = true
         }
         game.addJavascriptInterface(object {
+            @JavascriptInterface fun diagnostics() {
+                game.post {
+                    if (!isDestroyed && !isFinishing && hasWindowFocus()) showAdDiagnostics()
+                }
+            }
+
             @JavascriptInterface fun playing(active: Boolean) {
                 game.post { ads.playing(active) }
             }
@@ -80,6 +86,18 @@ class MainActivity : AppCompatActivity() {
         }, { message ->
             Toast.makeText(this, message, Toast.LENGTH_SHORT).show()
         })
+    }
+
+    private fun showAdDiagnostics() {
+        val dialog = AlertDialog.Builder(this)
+            .setTitle("Interstitial diagnostics")
+            .setMessage(ads.diagnostics(ownership))
+            .setPositiveButton(android.R.string.ok, null)
+            .setNeutralButton("Refresh", null)
+            .show()
+        dialog.getButton(AlertDialog.BUTTON_NEUTRAL).setOnClickListener {
+            dialog.setMessage(ads.diagnostics(ownership))
+        }
     }
 
     private fun showMonetizationMenu(anchor: View) {

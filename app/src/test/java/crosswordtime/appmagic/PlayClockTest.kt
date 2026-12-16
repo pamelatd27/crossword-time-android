@@ -23,6 +23,26 @@ class PlayClockTest {
         assertTrue(restored.due)
     }
 
+    @Test fun readingTimeDoesNotChangeEligibility() {
+        var time = 0L
+        val clock = PlayClock(0) { time }
+        assertEquals(240_000L, clock.remainingMs)
+        clock.running(true)
+        time += 61_000
+        assertEquals(179_000L, clock.remainingMs)
+        clock.running(false)
+        time += 60_000
+        assertEquals(179_000L, clock.remainingMs)
+        clock.running(true)
+        time += 180_000
+        assertEquals(0L, clock.remainingMs)
+        assertFalse(clock.due)
+        clock.running(false)
+        assertTrue(clock.due)
+        clock.shown()
+        assertEquals(240_000L, clock.remainingMs)
+    }
+
     @Test fun noInterruptOrCatchUpAds() {
         var time = 0L
         val clock = PlayClock(0) { time }

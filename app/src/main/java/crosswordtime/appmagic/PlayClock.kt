@@ -13,6 +13,12 @@ internal class PlayClock(savedMs: Long, private val now: () -> Long) {
         started = if (active) time else null
     }
 
+    val remainingMs: Long
+        get() {
+            val elapsed = started?.let { now() - it } ?: 0L
+            return (interval - accumulated - elapsed).coerceAtLeast(0L)
+        }
+
     val savedMs get() = accumulated
     val due get() = started == null && accumulated >= interval
 
