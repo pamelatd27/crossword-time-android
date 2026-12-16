@@ -5,11 +5,11 @@ plugins {
 }
 
 val sampleAdMobAppId = "ca-app-pub-3940256099942544~3347511713"
-val sampleBannerId = "ca-app-pub-3940256099942544/9214589741"
+val sampleInterstitialId = "ca-app-pub-3940256099942544/1033173712"
 val releaseAdMobAppId = providers.gradleProperty("adMobAppId").orElse("").get().trim()
-val releaseBannerId = providers.gradleProperty("adMobBannerId").orElse("").get().trim()
-require(releaseAdMobAppId.isEmpty() == releaseBannerId.isEmpty()) {
-    "Configure both adMobAppId and adMobBannerId, or leave both blank."
+val releaseInterstitialId = providers.gradleProperty("adMobInterstitialId").orElse("").get().trim()
+require(releaseAdMobAppId.isEmpty() == releaseInterstitialId.isEmpty()) {
+    "Configure both adMobAppId and adMobInterstitialId, or leave both blank."
 }
 
 android {
@@ -20,7 +20,7 @@ android {
         applicationId = "crosswordtime.magicapp"
         minSdk = 24
         targetSdk = 36
-        versionCode = providers.gradleProperty("playVersionCode").orElse("14").get().toInt()
+        versionCode = providers.gradleProperty("playVersionCode").orElse("15").get().toInt()
         versionName = "1.1"
 
         testInstrumentationRunner =
@@ -34,11 +34,11 @@ android {
     buildTypes {
         debug {
             manifestPlaceholders["adMobAppId"] = sampleAdMobAppId
-            buildConfigField("String", "ADMOB_BANNER_ID", "\"$sampleBannerId\"")
+            buildConfigField("String", "ADMOB_INTERSTITIAL_ID", "\"$sampleInterstitialId\"")
         }
         release {
             manifestPlaceholders["adMobAppId"] = releaseAdMobAppId.ifEmpty { sampleAdMobAppId }
-            buildConfigField("String", "ADMOB_BANNER_ID", "\"$releaseBannerId\"")
+            buildConfigField("String", "ADMOB_INTERSTITIAL_ID", "\"$releaseInterstitialId\"")
             isMinifyEnabled = false
             proguardFiles(
                 getDefaultProguardFile("proguard-android-optimize.txt"),

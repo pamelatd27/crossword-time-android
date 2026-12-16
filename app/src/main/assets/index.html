@@ -12823,7 +12823,10 @@ function startApp(words, dances, moves) {
     const pc = pendingCount(game);
     return h('div', { class: 'screen game' },
       h('header', { class: 'top' },
-        h('button', { class: 'icon', 'aria-label': 'Home', onclick: () => { sheet = null; game = game && game.over ? null : game; persist(); showHome(); } }, '‹'),
+        h('button', { class: 'icon', 'aria-label': 'Home', onclick: () => {
+          if (sheet === 'result') return leaveResult(() => { sheet = null; showHome(); });
+          sheet = null; persist(); showHome();
+        } }, '‹'),
         scoreBar(),
         h('button', { class: 'icon mute' + (settings.sound ? '' : ' off'), 'aria-label': settings.sound ? 'Mute sound' : 'Unmute sound', 'aria-pressed': settings.sound ? 'false' : 'true', title: settings.sound ? 'Mute' : 'Unmute', onclick: toggleMute }, settings.sound ? '\u{1F50A}' : '\u{1F507}'),
         h('button', { class: 'icon', 'aria-label': 'Give up', title: 'Give up', disabled: !canAct(game) || busy, onclick: () => { sheet = 'giveup'; if (settings.mascot) { mascot.why(); sfx('hint'); } render(); } }, '\u2691'),
@@ -12899,6 +12902,21 @@ function startApp(words, dances, moves) {
     ]);
   }
 
+  // Keep the result on screen until native code dismisses or skips the ad.
+  let afterBreak = null;
+  window.finishPuzzleBreak = () => {
+    const next = afterBreak;
+    afterBreak = null;
+    if (next) next();
+  };
+  function leaveResult(next) {
+    if (afterBreak) return;
+    if (!window.PuzzleAds) return next();
+    root.inert = true;
+    afterBreak = () => { root.inert = false; next(); };
+    window.PuzzleAds.leaveResult();
+  }
+
   function resultDock() {
     const solo = game.mode === 'solo';
     const win = solo || game.winner === 'player';
@@ -12906,12 +12924,12 @@ function startApp(words, dances, moves) {
     const title = game.gaveUp ? (solo ? 'Puzzle revealed' : 'You gave up') : solo ? 'Puzzle solved!' : draw ? 'It\u2019s a draw' : win ? 'You win!' : 'Opponent wins';
     const sub = solo ? 'Score ' + game.scores.p : 'You ' + game.scores.p + '  \u2013  Opponent ' + game.scores.a;
     return dock(title, sub, [
-      h('button', { class: 'btn primary', onclick: () => {
+      h('button', { class: 'btn primary', onclick: () => leaveResult(() => {
         const d = game.daily ? null : game.difficulty;
         if (!d) { sheet = null; showHome(); return; }
         begin({ seed: Math.floor(Math.random() * 1e9) + 1, difficulty: d, mode: game.mode });
-      } }, game.daily ? 'Back to menu' : 'Play again'),
-      game.daily ? null : h('button', { class: 'btn ghost', onclick: () => { sheet = null; showHome(); } }, 'Menu'),
+      }) }, game.daily ? 'Back to menu' : 'Play again'),
+      game.daily ? null : h('button', { class: 'btn ghost', onclick: () => leaveResult(() => { sheet = null; showHome(); }) }, 'Menu'),
     ], true);
   }
 
@@ -13008,7 +13026,11 @@ function startApp(words, dances, moves) {
       h('p', { class: 'small' }, 'Crossword Time 1.0 · original puzzles and clues · sounds synthesised on-device.')));
   }
 
+  let playing = false;
   function render() {
+    const active = !!game && !game.over && !game.gaveUp && !sheet;
+    if (active !== playing && window.PuzzleAds) window.PuzzleAds.playing(active);
+    playing = active;
     cancelTileDrag();
     root.replaceChildren();
     root.append(game ? gameScreen() : homeScreen());

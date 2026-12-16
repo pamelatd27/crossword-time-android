@@ -6,7 +6,7 @@ import android.view.View
 import android.webkit.WebView
 import android.webkit.WebViewClient
 import android.widget.Button
-import android.widget.FrameLayout
+import android.webkit.JavascriptInterface
 import android.widget.LinearLayout
 import android.widget.PopupMenu
 import android.widget.Toast
@@ -18,7 +18,7 @@ import crosswordtime.magicapp.R
 
 class MainActivity : AppCompatActivity() {
     private lateinit var billing: RemoveAdsBilling
-    private lateinit var ads: BannerAds
+    private lateinit var ads: InterstitialAds
     private lateinit var game: WebView
     private var ownership = RemoveAdsBilling.Ownership.UNKNOWN
 
@@ -52,15 +52,27 @@ class MainActivity : AppCompatActivity() {
         game.settings.javaScriptEnabled = true
         game.settings.domStorageEnabled = true
         game.settings.allowFileAccess = true
-        game.webViewClient = WebViewClient()
+        ads = InterstitialAds(this)
+        game.webViewClient = object : WebViewClient() {
+            override fun shouldOverrideUrlLoading(
+                view: WebView, request: android.webkit.WebResourceRequest
+            ) = true
+        }
+        game.addJavascriptInterface(object {
+            @JavascriptInterface fun playing(active: Boolean) {
+                game.post { ads.playing(active) }
+            }
+
+            @JavascriptInterface fun leaveResult() {
+                game.post {
+                    ads.atBreak {
+                        if (!isDestroyed) game.evaluateJavascript("window.finishPuzzleBreak()", null)
+                    }
+                }
+            }
+        }, "PuzzleAds")
         game.loadUrl("file:///android_asset/index.html")
 
-        val banner = FrameLayout(this)
-        root.addView(banner, LinearLayout.LayoutParams(
-            LinearLayout.LayoutParams.MATCH_PARENT,
-            LinearLayout.LayoutParams.WRAP_CONTENT,
-        ))
-        ads = BannerAds(this, banner)
         billing = RemoveAdsBilling(this, { state ->
             ownership = state
             ads.setEligible(state == RemoveAdsBilling.Ownership.FREE ||
@@ -96,14 +108,6 @@ class MainActivity : AppCompatActivity() {
                 ads.showPrivacyOptions()
                 true
             }
-        }
-        popup.menu.add(R.string.banner_status).setOnMenuItemClickListener {
-            AlertDialog.Builder(this)
-                .setTitle(R.string.banner_status)
-                .setMessage(ads.status(ownership))
-                .setPositiveButton(android.R.string.ok, null)
-                .show()
-            true
         }
         popup.show()
     }
