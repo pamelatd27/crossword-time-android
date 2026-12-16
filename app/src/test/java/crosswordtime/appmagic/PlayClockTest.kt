@@ -14,7 +14,7 @@ class PlayClockTest {
         assertFalse(clock.due)
         val restored = PlayClock(clock.savedMs) { time }
         restored.running(true)
-        time += 179999
+        time += 119_999
         restored.running(false)
         assertFalse(restored.due)
         restored.running(true)

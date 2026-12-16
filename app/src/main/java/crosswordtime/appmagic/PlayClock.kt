@@ -2,7 +2,7 @@ package crosswordtime.appmagic
 
 /** Only foreground puzzle time counts. Reaching the limit never opens an ad by itself. */
 internal class PlayClock(savedMs: Long, private val now: () -> Long) {
-    private val interval = 5 * 60_000L
+    private val interval = 4 * 60_000L
     private var accumulated = savedMs.coerceIn(0L, interval)
     private var started: Long? = null
 
