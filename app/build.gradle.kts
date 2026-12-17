@@ -20,7 +20,7 @@ android {
         applicationId = "crosswordtime.magicapp"
         minSdk = 24
         targetSdk = 36
-        versionCode = providers.gradleProperty("playVersionCode").orElse("17").get().toInt()
+        versionCode = providers.gradleProperty("playVersionCode").orElse("18").get().toInt()
         versionName = "1.1"
 
         testInstrumentationRunner =
@@ -33,10 +33,13 @@ android {
 
     buildTypes {
         debug {
+            buildConfigField("boolean", "SHOW_AD_DIAGNOSTICS", "true")
             manifestPlaceholders["adMobAppId"] = sampleAdMobAppId
             buildConfigField("String", "ADMOB_INTERSTITIAL_ID", "\"$sampleInterstitialId\"")
         }
         release {
+            val diagnostics = providers.gradleProperty("showAdDiagnostics").orNull == "true"
+            buildConfigField("boolean", "SHOW_AD_DIAGNOSTICS", diagnostics.toString())
             manifestPlaceholders["adMobAppId"] = releaseAdMobAppId.ifEmpty { sampleAdMobAppId }
             buildConfigField("String", "ADMOB_INTERSTITIAL_ID", "\"$releaseInterstitialId\"")
             isMinifyEnabled = false

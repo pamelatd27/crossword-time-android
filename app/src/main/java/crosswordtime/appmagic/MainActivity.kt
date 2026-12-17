@@ -14,6 +14,7 @@ import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
+import crosswordtime.magicapp.BuildConfig
 import crosswordtime.magicapp.R
 
 class MainActivity : AppCompatActivity() {
@@ -124,6 +125,12 @@ class MainActivity : AppCompatActivity() {
         if (ads.privacyOptionsRequired) {
             popup.menu.add(R.string.ads_privacy_options).setOnMenuItemClickListener {
                 ads.showPrivacyOptions()
+                true
+            }
+        }
+        if (BuildConfig.SHOW_AD_DIAGNOSTICS) {
+            popup.menu.add("Interstitial diagnostics").setOnMenuItemClickListener {
+                showAdDiagnostics()
                 true
             }
         }
