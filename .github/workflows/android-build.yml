@@ -2,7 +2,7 @@ name: Android APK and AAB
 
 on:
   push:
-    branches: [main, master, feature3.0, feature4.0]
+    branches: [main, master, feature3.0]
   pull_request:
     branches: [main, master]
   workflow_dispatch:
@@ -40,7 +40,7 @@ jobs:
         run: chmod +x ./gradlew
 
       - name: Build debug APK and unsigned release AAB
-        run: ./gradlew --no-daemon --stacktrace -PshowAdDiagnostics=true :app:testDebugUnitTest :app:assembleDebug :app:bundleRelease
+        run: ./gradlew --no-daemon --stacktrace :app:testDebugUnitTest :app:assembleDebug :app:bundleRelease
 
       - name: Upload debug APK
         if: success()
