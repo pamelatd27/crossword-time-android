@@ -33,12 +33,15 @@ android {
 
     buildTypes {
         debug {
+            manifestPlaceholders["analyticsDeactivated"] = true
             buildConfigField("boolean", "SHOW_AD_DIAGNOSTICS", "true")
             manifestPlaceholders["adMobAppId"] = sampleAdMobAppId
             buildConfigField("String", "ADMOB_INTERSTITIAL_ID", "\"$sampleInterstitialId\"")
         }
         release {
             val diagnostics = providers.gradleProperty("showAdDiagnostics").orNull == "true"
+            // Internal diagnostic releases must not contribute to production reports.
+            manifestPlaceholders["analyticsDeactivated"] = diagnostics
             buildConfigField("boolean", "SHOW_AD_DIAGNOSTICS", diagnostics.toString())
             manifestPlaceholders["adMobAppId"] = releaseAdMobAppId.ifEmpty { sampleAdMobAppId }
             buildConfigField("String", "ADMOB_INTERSTITIAL_ID", "\"$releaseInterstitialId\"")

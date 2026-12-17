@@ -120,7 +120,8 @@ button:disabled { opacity: 0.45; cursor: default; }
 .tile.empty { background: transparent; box-shadow: none; border: 2px dashed var(--line); }
 .tile.sel { transform: translateY(-6px); background: #f3c14e; outline: 3px solid var(--brand); }
 .tile.hinted { animation: glow 1s infinite; }
-.rack .tile { touch-action: none; }
+.rack .tile, .cell.letter.pend { touch-action: none; }
+.cell.letter.pend.drag-source { color: transparent; }
 .tile.drag-source { opacity: 0; }
 .tile.drag-ghost { position: fixed; transform: translate(-50%, -110%); display: grid; place-items: center; pointer-events: none; z-index: 100; }
 .cell.letter.drop-target { outline: 3px solid var(--brand); outline-offset: -3px; background: var(--focus); }
@@ -12464,7 +12465,7 @@ function startApp(words, dances, moves) {
       busy = false;
       if (r) {
         if (r.placed) sfx(r.completed.length ? 'word' : 'correct');
-        toast('Opponent placed ' + r.placed + (r.placed === 1 ? ' letter' : ' letters') + ' (+' + r.points + ')' + (r.completed.length ? ' and completed ' + r.completed.length + (r.completed.length > 1 ? ' words' : ' word') : ''));
+        toast('Opponent scored ' + r.points + (r.points === 1 ? ' point' : ' points') + (r.completed.length ? ' and completed ' + r.completed.length + (r.completed.length > 1 ? ' words' : ' word') : ''));
         if (!r.over) setTimeout(() => sfx('turn'), 450);
       }
       persist();
@@ -12540,9 +12541,24 @@ function startApp(words, dances, moves) {
     render();
   }
 
-  function onCell(idx) {
+  function movePending(st, from, to) {
+    if (!canAct(st) || from === to || st.pending[from] === undefined ||
+        st.locked[from] || st.locked[to] || st.puzzle.cells[to]?.t !== 'L') return 'none';
+    const other = st.pending[to];
+    st.pending[to] = st.pending[from];
+    if (other === undefined) delete st.pending[from];
+    else st.pending[from] = other;
+    // Recall the moved tile first, keeping the other letters in their original order.
+    st.pendingOrder = st.pendingOrder.filter(i => i !== from).map(i => i === to ? from : i);
+    st.pendingOrder.push(to);
+    st.selected = null;
+    st.hint = null;
+    return 'placed';
+  }
+
+  function onCell(idx, from = null) {
     if (!game) return;
-    const res = tapCell(game, idx);
+    const res = from === null ? tapCell(game, idx) : movePending(game, from, idx);
     if (res === 'placed') {
       delete fx.bad[idx];
       sfx('place');
@@ -12593,7 +12609,7 @@ function startApp(words, dances, moves) {
     let bestDistance = Infinity;
     for (const cell of root.querySelectorAll('.cell.letter[data-cell]')) {
       const idx = Number(cell.dataset.cell);
-      if (game.locked[idx] || game.pending[idx] !== undefined) continue;
+      if (game.locked[idx] || (tileDrag.fromBoard ? idx === tileDrag.index : game.pending[idx] !== undefined)) continue;
       const box = cell.getBoundingClientRect();
       if (box.width <= 0 || box.height <= 0) continue;
       const width = Math.max(0, Math.min(tile.right, box.right) - Math.max(tile.left, box.left));
@@ -12611,10 +12627,10 @@ function startApp(words, dances, moves) {
     return best;
   }
 
-  function startTileDrag(event, index) {
+  function startTileDrag(event, index, fromBoard = false) {
     if (!event.isPrimary || event.button !== 0 || tileDrag || !canAct(game) || busy || sheet) return;
     const source = event.currentTarget;
-    tileDrag = { game, index, letter: game.rack[index], source, pointerId: event.pointerId,
+    tileDrag = { game, index, fromBoard, letter: fromBoard ? game.pending[index] : game.rack[index], source, pointerId: event.pointerId,
       x: event.clientX, y: event.clientY, active: false, target: null, ghost: null };
     source.setPointerCapture(event.pointerId);
   }
@@ -12628,6 +12644,7 @@ function startApp(words, dances, moves) {
       d.active = true;
       d.source.classList.add('drag-source');
       d.ghost = h('div', { class: 'tile drag-ghost', 'aria-hidden': 'true' }, d.letter);
+      if (d.fromBoard) d.ghost.style.transform = 'translate(-50%, -50%)';
       // Match the on-board square so even the smallest boards have reachable drop targets.
       const square = root.querySelector('.cell.letter')?.getBoundingClientRect();
       if (square?.width && square.height) {
@@ -12654,9 +12671,9 @@ function startApp(words, dances, moves) {
     const released = target && d.ghost.getBoundingClientRect();
     if (d.active) event.preventDefault();
     cancelTileDrag();
-    if (idx !== null && game === d.game && game.rack[d.index] === d.letter) {
-      game.selected = d.index;
-      onCell(idx);
+    if (idx !== null && game === d.game && (d.fromBoard ? game.pending : game.rack)[d.index] === d.letter) {
+      if (!d.fromBoard) game.selected = d.index;
+      onCell(idx, d.fromBoard ? d.index : null);
       const placed = root.querySelector('[data-cell="' + idx + '"].pend');
       if (placed && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
         const box = placed.getBoundingClientRect();
@@ -12674,6 +12691,7 @@ function startApp(words, dances, moves) {
   });
   window.addEventListener('blur', cancelTileDrag);
   document.addEventListener('visibilitychange', () => { if (document.hidden) cancelTileDrag(); });
+  document.addEventListener('pointerdown', () => { suppressDragClickUntil = 0; }, true);
   // A completed drag must not also trigger the tile/cell's normal click action.
   document.addEventListener('click', (event) => {
     if (event.detail && performance.now() < suppressDragClickUntil) {
@@ -12759,7 +12777,10 @@ function startApp(words, dances, moves) {
     const mark = fOk || fWord || fBad;
     // keep a running animation continuous across re-renders
     const style = mark ? 'animation-delay:-' + Math.round(performance.now() - mark.t) + 'ms' : null;
-    return h('button', { class: cls.join(' '), style, 'data-cell': idx, 'aria-label': 'letter square', onclick: () => onCell(idx) }, ch);
+    return h('button', { class: cls.join(' '), style, 'data-cell': idx, 'aria-label': 'letter square',
+      onpointerdown: pend !== undefined && !lk ? event => startTileDrag(event, idx, true) : null,
+      oncontextmenu: pend !== undefined ? event => event.preventDefault() : null,
+      onclick: () => onCell(idx) }, ch);
   }
 
   function renderBoard() {
@@ -13008,15 +13029,15 @@ function startApp(words, dances, moves) {
     return sheetBox(mode === 'solo' ? 'Solo puzzle' : 'Choose difficulty',
       h('div', { class: 'list' },
         Object.keys(DIFFICULTIES).map((k) => h('button', { class: 'btn big', onclick: () => begin({ seed: seed(), difficulty: k, mode }) },
-          DIFFICULTIES[k].label, h('small', null, mode === 'solo' ? ['Small', 'Medium', 'Large', 'Largest'][DIFFICULTIES[k].tier] + ' grid' : DIFFICULTIES[k].lettersPerTurn + ' letters per opponent turn')))));
+          DIFFICULTIES[k].label, mode === 'solo' ? h('small', null, ['Small', 'Medium', 'Large', 'Largest'][DIFFICULTIES[k].tier] + ' grid') : null))));
   }
 
   function howSheet() {
     return sheetBox('How to play', h('div', { class: 'prose' },
       h('p', null, 'Fill the grid. Some letters are already filled in to get you started. Each clue square points (▸ across or ▾ down) to the answer that starts in the next square.'),
-      h('p', null, h('b', null, 'Your turn. '), 'Drag a letter tile onto an empty white square, or tap a tile then tap a square to place it. Tap a placed tile to return it to your rack. Recall takes back your last placed letter, one tap at a time. Place as many as you like, then press Submit. Correct letters lock in (1 point each); wrong ones return to your rack.'),
+      h('p', null, h('b', null, 'Your turn. '), 'Drag a letter tile onto an empty white square, or tap a tile then tap a square to place it. Before submitting, drag a placed tile to an empty square or onto another unsubmitted tile to swap them. Tap it to return it to your rack. Recall takes back your last placed letter, one tap at a time. Place as many as you like, then press Submit. Correct letters lock in (1 point each); wrong ones return to your rack.'),
       h('p', null, h('b', null, 'Bonuses. '), 'Completing a word scores its length in extra points. Finishing two or more words in one turn adds 3 more.'),
-      h('p', null, h('b', null, 'Opponent. '), 'After you submit or pass, the opponent places the number of correct letters shown for your difficulty. If fewer squares remain, it fills them all. Whoever has the most points when the grid is full wins.'),
+      h('p', null, h('b', null, 'Opponent. '), 'After you submit or pass, the opponent takes a turn. Whoever has the most points when the grid is full wins.'),
       h('p', null, h('b', null, 'Help. '), 'Hint highlights a tile and a square that match (3 per game). Pass swaps your tiles and skips your turn. Games save automatically.'),
       h('p', null, h('b', null, 'Give up. '), 'Tap the flag at the top of the game screen to give up: the remaining squares fill in with the right letters and the game counts as a loss.')));
   }
