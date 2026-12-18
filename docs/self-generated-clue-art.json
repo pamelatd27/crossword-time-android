@@ -1,0 +1,1459 @@
+{
+  "project": "Crossword Time",
+  "branch": "feature5.0",
+  "created": "2026-12-18",
+  "classification": "Self-generated",
+  "method": "Original vector pictograms authored programmatically for Crossword Time by ChatGPT; no downloaded or traced artwork, no external icon paths, photos or fonts used for these entries.",
+  "source": "app/src/main/assets/index.html \u2192 ORIGINAL_CLUE_ART and ORIGINAL_CLUE_WORDS",
+  "note": "This register records creation provenance, not a guarantee of copyright protection or clearance. Other third-party assets are outside this list.",
+  "artwork": [
+    {
+      "id": "antenna",
+      "answers": [
+        "ANTENNA"
+      ],
+      "provenance": "self-generated",
+      "method": "original vector geometry",
+      "sha256_svg_fragment": "8632f2933a52d00d90dcd2b7d22375a391586be45064f659d25c72be7e5809d1",
+      "legacy_image_replacement": true
+    },
+    {
+      "id": "arch",
+      "answers": [
+        "ARCH"
+      ],
+      "provenance": "self-generated",
+      "method": "original vector geometry",
+      "sha256_svg_fragment": "ba89d1dfb231d038cdef641535e88a37793ede2e8e5cb7da3e574e6faedcf986",
+      "legacy_image_replacement": true
+    },
+    {
+      "id": "arrow",
+      "answers": [
+        "ARROW"
+      ],
+      "provenance": "self-generated",
+      "method": "original vector geometry",
+      "sha256_svg_fragment": "f99fc2728770d9fcb46b31d8e35edb77986b8bacebe60ae330970759eae9408c",
+      "legacy_image_replacement": false
+    },
+    {
+      "id": "baby-buggy",
+      "answers": [
+        "PRAM"
+      ],
+      "provenance": "self-generated",
+      "method": "original vector geometry",
+      "sha256_svg_fragment": "a87640fedb5984a81ca473f245d3fdd4ade42766864dbd201ab3ba01971d0bbc",
+      "legacy_image_replacement": true
+    },
+    {
+      "id": "balcony",
+      "answers": [
+        "BALCONY"
+      ],
+      "provenance": "self-generated",
+      "method": "original vector geometry",
+      "sha256_svg_fragment": "4c0b2ea880f05f6968f4ddb8746e437686da15ae57fed86beeebfaf2da23011b",
+      "legacy_image_replacement": true
+    },
+    {
+      "id": "barn",
+      "answers": [
+        "BARN"
+      ],
+      "provenance": "self-generated",
+      "method": "original vector geometry",
+      "sha256_svg_fragment": "affebd29429d96529cc65eb49f77e570a82bb03d6141db8922c41332df25beda",
+      "legacy_image_replacement": true
+    },
+    {
+      "id": "barrel",
+      "answers": [
+        "BARREL"
+      ],
+      "provenance": "self-generated",
+      "method": "original vector geometry",
+      "sha256_svg_fragment": "379e43be485707c6782a9dce55da9484a202cde6589c79baa3a8e65182b2f6af",
+      "legacy_image_replacement": true
+    },
+    {
+      "id": "basketball-hoop",
+      "answers": [
+        "HOOP"
+      ],
+      "provenance": "self-generated",
+      "method": "original vector geometry",
+      "sha256_svg_fragment": "4230719b25303a449069ffee18db31e16ca136b3a8c77587b972d0b06ee24eee",
+      "legacy_image_replacement": true
+    },
+    {
+      "id": "bench",
+      "answers": [
+        "BENCH"
+      ],
+      "provenance": "self-generated",
+      "method": "original vector geometry",
+      "sha256_svg_fragment": "8a2f74b3c1e6d60505f2d5c08eb35fe163a7413ad331a5d0dd4eeda03a47f8d6",
+      "legacy_image_replacement": true
+    },
+    {
+      "id": "bicycle",
+      "answers": [
+        "CYCLING"
+      ],
+      "provenance": "self-generated",
+      "method": "original vector geometry",
+      "sha256_svg_fragment": "e5909fb132143359646522b2d1fc7f8c69723be935d62b410f314250475c58d4",
+      "legacy_image_replacement": true
+    },
+    {
+      "id": "binoculars",
+      "answers": [
+        "BINOCULARS"
+      ],
+      "provenance": "self-generated",
+      "method": "original vector geometry",
+      "sha256_svg_fragment": "295ee35e8e7e192999335e9d3cf936db69e7bc17aeae79ab6bf78fd18eada598",
+      "legacy_image_replacement": true
+    },
+    {
+      "id": "book-cross",
+      "answers": [
+        "BIBLE"
+      ],
+      "provenance": "self-generated",
+      "method": "original vector geometry",
+      "sha256_svg_fragment": "e77e4db57e999bf308da2a23f805acc7547cd8545acf9a7e26273bf0ef8060e4",
+      "legacy_image_replacement": true
+    },
+    {
+      "id": "bookshelf",
+      "answers": [
+        "BOOKCASE",
+        "SHELF"
+      ],
+      "provenance": "self-generated",
+      "method": "original vector geometry",
+      "sha256_svg_fragment": "c15943ca21d7da1be1c9ca3163e0a695a03ab7f9ec06863bb65a811d0236d4f9",
+      "legacy_image_replacement": true
+    },
+    {
+      "id": "boom-gate",
+      "answers": [
+        "BARRIER"
+      ],
+      "provenance": "self-generated",
+      "method": "original vector geometry",
+      "sha256_svg_fragment": "5dc218f1c2ed9da78dc717cbfb0f5f893226e66568d23250761439b552cbdffd",
+      "legacy_image_replacement": true
+    },
+    {
+      "id": "boot",
+      "answers": [
+        "BOOT",
+        "BOOTS"
+      ],
+      "provenance": "self-generated",
+      "method": "original vector geometry",
+      "sha256_svg_fragment": "2673fe3d8d58e85300b93724998554342e3cdaa6577c10161d1f32d3955a9cd9",
+      "legacy_image_replacement": false
+    },
+    {
+      "id": "bugle",
+      "answers": [
+        "BUGLE"
+      ],
+      "provenance": "self-generated",
+      "method": "original vector geometry",
+      "sha256_svg_fragment": "2e91b8ae4d5e90a87c68dfa038e61d2325937f655f3f354ee499ebc65c5a7b04",
+      "legacy_image_replacement": true
+    },
+    {
+      "id": "campfire",
+      "answers": [
+        "CAMPFIRE",
+        "CAMPFIRES"
+      ],
+      "provenance": "self-generated",
+      "method": "original vector geometry",
+      "sha256_svg_fragment": "6cf419ce9929a0350d0b91b5c4438c8c88f4b6410eec7910105cfc941e0c128c",
+      "legacy_image_replacement": true
+    },
+    {
+      "id": "car-limousine",
+      "answers": [
+        "LIMO",
+        "LIMOUSINE"
+      ],
+      "provenance": "self-generated",
+      "method": "original vector geometry",
+      "sha256_svg_fragment": "a03ae2153d8ff40ebd2917c5b72d3ed5c75b85596860e3c49d98be8e06bf0bd9",
+      "legacy_image_replacement": true
+    },
+    {
+      "id": "caravan",
+      "answers": [
+        "CARAVAN"
+      ],
+      "provenance": "self-generated",
+      "method": "original vector geometry",
+      "sha256_svg_fragment": "422db3031a004381f0bc18265d5c65530ef8c8b035b57ec53d5d03e56fb007b1",
+      "legacy_image_replacement": true
+    },
+    {
+      "id": "cash-register",
+      "answers": [
+        "TILL"
+      ],
+      "provenance": "self-generated",
+      "method": "original vector geometry",
+      "sha256_svg_fragment": "8d4be63b38c7cb20be86c17d038b612a1083e550673910c4efa6492741a35bc4",
+      "legacy_image_replacement": true
+    },
+    {
+      "id": "chandelier",
+      "answers": [
+        "CHANDELIER"
+      ],
+      "provenance": "self-generated",
+      "method": "original vector geometry",
+      "sha256_svg_fragment": "aaf2ad375350afe80d8eb68cee6608abb520d13eb0d0a3faa846fca2d444aa98",
+      "legacy_image_replacement": true
+    },
+    {
+      "id": "checkbook",
+      "answers": [
+        "CHECKBOOK"
+      ],
+      "provenance": "self-generated",
+      "method": "original vector geometry",
+      "sha256_svg_fragment": "afe186f0ea28625f9db8acb1131e273a482c680445e5635605ffd71abee0cd4e",
+      "legacy_image_replacement": true
+    },
+    {
+      "id": "chess-rook",
+      "answers": [
+        "ROOK"
+      ],
+      "provenance": "self-generated",
+      "method": "original vector geometry",
+      "sha256_svg_fragment": "a058e33c8a40bcaa76d5f17f6d2104d51dbf8680b8ee6eaea0cc61eb28eb885a",
+      "legacy_image_replacement": true
+    },
+    {
+      "id": "chili",
+      "answers": [
+        "CHILI",
+        "PEPPER"
+      ],
+      "provenance": "self-generated",
+      "method": "original vector geometry",
+      "sha256_svg_fragment": "9762505559583b75dfd694113ccfa0bb9d5abd42fe8ed15f7a57cf0e911c2590",
+      "legacy_image_replacement": false
+    },
+    {
+      "id": "cradle",
+      "answers": [
+        "CRADLE"
+      ],
+      "provenance": "self-generated",
+      "method": "original vector geometry",
+      "sha256_svg_fragment": "0b77c78cf3467ec475171587a10069886471efb65611d5828bd48fa208e66b6c",
+      "legacy_image_replacement": true
+    },
+    {
+      "id": "crowd",
+      "answers": [
+        "CROWD"
+      ],
+      "provenance": "self-generated",
+      "method": "original vector geometry",
+      "sha256_svg_fragment": "04c21a79b8cf1463ec712c5da27df1fabed55d6cfa4e3a5d625d957b8f8ac7b7",
+      "legacy_image_replacement": true
+    },
+    {
+      "id": "cube",
+      "answers": [
+        "CUBE",
+        "CUBES"
+      ],
+      "provenance": "self-generated",
+      "method": "original vector geometry",
+      "sha256_svg_fragment": "ffb20a6c78df27b93c4b312cb2fe20b256e66b3a7c5aeb798df917aebebb1dd0",
+      "legacy_image_replacement": true
+    },
+    {
+      "id": "cupboard",
+      "answers": [
+        "CUPBOARD"
+      ],
+      "provenance": "self-generated",
+      "method": "original vector geometry",
+      "sha256_svg_fragment": "a49432cd8f911552d2aa2cf3db39d01488ac1e479b2a1a3922336e7d940c5213",
+      "legacy_image_replacement": true
+    },
+    {
+      "id": "delete",
+      "answers": [
+        "BIN"
+      ],
+      "provenance": "self-generated",
+      "method": "original vector geometry",
+      "sha256_svg_fragment": "412b55d34f2a5acec0648003e96be782ce7507bcb649b28ed7c450ba41c6dec9",
+      "legacy_image_replacement": true
+    },
+    {
+      "id": "desk",
+      "answers": [
+        "DESK"
+      ],
+      "provenance": "self-generated",
+      "method": "original vector geometry",
+      "sha256_svg_fragment": "9bc8687bf8fbcac44c1be4654ca56daaa0befe6fa51efeb81fc2b23cfab3bdb4",
+      "legacy_image_replacement": true
+    },
+    {
+      "id": "dialpad",
+      "answers": [
+        "KEYPAD"
+      ],
+      "provenance": "self-generated",
+      "method": "original vector geometry",
+      "sha256_svg_fragment": "988caf80719e98da0cd0a2f19bb3ba45704e98e3fc219cbfe6cb1fcac8e1fc39",
+      "legacy_image_replacement": true
+    },
+    {
+      "id": "dishwasher",
+      "answers": [
+        "DISHWASHER"
+      ],
+      "provenance": "self-generated",
+      "method": "original vector geometry",
+      "sha256_svg_fragment": "3f7e679644e325b00b32f4cab212ad17cf6ebe390c70d57ed86748a701a146e6",
+      "legacy_image_replacement": true
+    },
+    {
+      "id": "disk",
+      "answers": [
+        "DISC",
+        "DISCS",
+        "DISK"
+      ],
+      "provenance": "self-generated",
+      "method": "original vector geometry",
+      "sha256_svg_fragment": "291c2f8965f6ccd43496d563c83776579dfc7c6b68b944ecf2484a5432708fb7",
+      "legacy_image_replacement": true
+    },
+    {
+      "id": "diving",
+      "answers": [
+        "DIVING"
+      ],
+      "provenance": "self-generated",
+      "method": "original vector geometry",
+      "sha256_svg_fragment": "4cdff22df99cee8254b3f795509a291f8f439f2c612ae250598b0c046bc54e34",
+      "legacy_image_replacement": true
+    },
+    {
+      "id": "dolly",
+      "answers": [
+        "DOLLY"
+      ],
+      "provenance": "self-generated",
+      "method": "original vector geometry",
+      "sha256_svg_fragment": "9cf63444890c8497d60aa13800e8c8cdefaa19d2bb780c4a44c3426c9d115630",
+      "legacy_image_replacement": true
+    },
+    {
+      "id": "doorbell-video",
+      "answers": [
+        "DOORBELL",
+        "DOORBELLS"
+      ],
+      "provenance": "self-generated",
+      "method": "original vector geometry",
+      "sha256_svg_fragment": "60b75532bbcc03030465cefcac02dd79694ecea5f61fb344e72965f4833e2eae",
+      "legacy_image_replacement": true
+    },
+    {
+      "id": "dresser",
+      "answers": [
+        "DRESSER"
+      ],
+      "provenance": "self-generated",
+      "method": "original vector geometry",
+      "sha256_svg_fragment": "d196366958db09f610246c24b8ae525b5a60994bbf1b20b90ce890fcc3e0aa9b",
+      "legacy_image_replacement": true
+    },
+    {
+      "id": "drone",
+      "answers": [
+        "DRONE"
+      ],
+      "provenance": "self-generated",
+      "method": "original vector geometry",
+      "sha256_svg_fragment": "8434a51697bbc41ae55b13646d94244785249639ec1daeafac5825d1fa0ee161",
+      "legacy_image_replacement": true
+    },
+    {
+      "id": "engine",
+      "answers": [
+        "ENGINE"
+      ],
+      "provenance": "self-generated",
+      "method": "original vector geometry",
+      "sha256_svg_fragment": "0e13438900f72ef67eb70a39b2315e99b200dcb98d04bbccdd93a77c1ce2c0af",
+      "legacy_image_replacement": true
+    },
+    {
+      "id": "eraser",
+      "answers": [
+        "ERASER",
+        "ERASERS"
+      ],
+      "provenance": "self-generated",
+      "method": "original vector geometry",
+      "sha256_svg_fragment": "e0bb857ade437b086646f3f23eba0143a5d1e1d2bdabb0e7b20e6aa526ddda8b",
+      "legacy_image_replacement": true
+    },
+    {
+      "id": "fan",
+      "answers": [
+        "FAN",
+        "FANS"
+      ],
+      "provenance": "self-generated",
+      "method": "original vector geometry",
+      "sha256_svg_fragment": "c68905b51fcd0becd55da9c68673392f47b72a5ba0c901611d550b65783dccca",
+      "legacy_image_replacement": true
+    },
+    {
+      "id": "fence",
+      "answers": [
+        "FENCE"
+      ],
+      "provenance": "self-generated",
+      "method": "original vector geometry",
+      "sha256_svg_fragment": "507546c0ed9039c72ce47536d0bf86ff95f6f67cd755cd75f8f64a55d59accd3",
+      "legacy_image_replacement": true
+    },
+    {
+      "id": "file-cabinet",
+      "answers": [
+        "CABINET"
+      ],
+      "provenance": "self-generated",
+      "method": "original vector geometry",
+      "sha256_svg_fragment": "4297f55e9f9b5ccb93ab02d16e8fa1bb3e5a54205a339adce0c660a182b1467b",
+      "legacy_image_replacement": true
+    },
+    {
+      "id": "filter",
+      "answers": [
+        "FUNNEL"
+      ],
+      "provenance": "self-generated",
+      "method": "original vector geometry",
+      "sha256_svg_fragment": "9c9fb5c91fdc95c88612f43967f6b281d47738681c0914d273976061c43d03f0",
+      "legacy_image_replacement": true
+    },
+    {
+      "id": "fireplace",
+      "answers": [
+        "FIREPLACE"
+      ],
+      "provenance": "self-generated",
+      "method": "original vector geometry",
+      "sha256_svg_fragment": "72e57137b91376b38649fcd2917a2b4484d5016181c9ad36ef3007a1f1774b0e",
+      "legacy_image_replacement": true
+    },
+    {
+      "id": "fishbowl",
+      "answers": [
+        "AQUARIUM"
+      ],
+      "provenance": "self-generated",
+      "method": "original vector geometry",
+      "sha256_svg_fragment": "931cd5a29b06532958f978c42ebdd363609743644c01bc1f92d9cfe8ae527010",
+      "legacy_image_replacement": true
+    },
+    {
+      "id": "flask-round-bottom-empty",
+      "answers": [
+        "FLASK"
+      ],
+      "provenance": "self-generated",
+      "method": "original vector geometry",
+      "sha256_svg_fragment": "1644fa6d03da84d1ffffacda6b1bf8be6b613c0d6554341d25486e49f285742c",
+      "legacy_image_replacement": true
+    },
+    {
+      "id": "fridge",
+      "answers": [
+        "FRIDGE"
+      ],
+      "provenance": "self-generated",
+      "method": "original vector geometry",
+      "sha256_svg_fragment": "39500c808dd9b41338de20b8de405d559ced66c0817648cc01dbe3c4d4e176ca",
+      "legacy_image_replacement": true
+    },
+    {
+      "id": "frog",
+      "answers": [
+        "FROG"
+      ],
+      "provenance": "self-generated",
+      "method": "original vector geometry",
+      "sha256_svg_fragment": "4135501567793ef7c765e313a7c55ceb6bbe891146e6739d574351f81bf0ca62",
+      "legacy_image_replacement": false
+    },
+    {
+      "id": "garage",
+      "answers": [
+        "GARAGE"
+      ],
+      "provenance": "self-generated",
+      "method": "original vector geometry",
+      "sha256_svg_fragment": "3fbce6c3b8a9dbbbb1fbda09bc9d9209a90e5aeb23b8dc233312eba16543a907",
+      "legacy_image_replacement": true
+    },
+    {
+      "id": "gate",
+      "answers": [
+        "GATE",
+        "GATES"
+      ],
+      "provenance": "self-generated",
+      "method": "original vector geometry",
+      "sha256_svg_fragment": "07a8a50f755037dd2b048b6068f5f1203e3346eeadb6b946a06b8da9680b94d2",
+      "legacy_image_replacement": true
+    },
+    {
+      "id": "gauge",
+      "answers": [
+        "GAUGE"
+      ],
+      "provenance": "self-generated",
+      "method": "original vector geometry",
+      "sha256_svg_fragment": "4dd9f051de578d6467d2d27615751d25c08c68163a2a94748ca12d6d90e1f08f",
+      "legacy_image_replacement": true
+    },
+    {
+      "id": "gavel",
+      "answers": [
+        "GAVEL"
+      ],
+      "provenance": "self-generated",
+      "method": "original vector geometry",
+      "sha256_svg_fragment": "bb09dcf5a715cc843974f1000eab13b17f0ac59abb34a666f484a07d4781866f",
+      "legacy_image_replacement": true
+    },
+    {
+      "id": "glass-pint-outline",
+      "answers": [
+        "PINT"
+      ],
+      "provenance": "self-generated",
+      "method": "original vector geometry",
+      "sha256_svg_fragment": "cfe5857267c1c8d2b8977e9a1674a70befdbb40d2313d428abe5287d15b04e25",
+      "legacy_image_replacement": true
+    },
+    {
+      "id": "gnome",
+      "answers": [
+        "GNOME"
+      ],
+      "provenance": "self-generated",
+      "method": "original vector geometry",
+      "sha256_svg_fragment": "f1ae8e3072bac0f8d54259b00cda6beac34eef96e25d873c3f7146f320135633",
+      "legacy_image_replacement": true
+    },
+    {
+      "id": "grass",
+      "answers": [
+        "GRASS",
+        "LAWN"
+      ],
+      "provenance": "self-generated",
+      "method": "original vector geometry",
+      "sha256_svg_fragment": "1f98479102195de386c24af0793a8d368c1c72e5687e11c9816e2d4866a251f0",
+      "legacy_image_replacement": true
+    },
+    {
+      "id": "greenhouse",
+      "answers": [
+        "GREENHOUSE"
+      ],
+      "provenance": "self-generated",
+      "method": "original vector geometry",
+      "sha256_svg_fragment": "3e08bdb0ae4a3441af2fbff67a1409c54675941d9fc223cd372a4e04183e2587",
+      "legacy_image_replacement": true
+    },
+    {
+      "id": "grill",
+      "answers": [
+        "GRILL"
+      ],
+      "provenance": "self-generated",
+      "method": "original vector geometry",
+      "sha256_svg_fragment": "b16e6c449411deca68e1c7a1a2047baf51f86e9220bd4cb331a8e059f597a721",
+      "legacy_image_replacement": true
+    },
+    {
+      "id": "hard-hat",
+      "answers": [
+        "HELMET",
+        "HELMETS"
+      ],
+      "provenance": "self-generated",
+      "method": "original vector geometry",
+      "sha256_svg_fragment": "14ff136199615e8cb312e08350cf9fd2dceac7dd0c0d30fdc88cf1930ae09fe8",
+      "legacy_image_replacement": true
+    },
+    {
+      "id": "heart",
+      "answers": [
+        "HEART"
+      ],
+      "provenance": "self-generated",
+      "method": "original vector geometry",
+      "sha256_svg_fragment": "1355d7ce6ef3730e54b2552312af020cd5de956076a1059fda2882d526aea8b3",
+      "legacy_image_replacement": false
+    },
+    {
+      "id": "hiking",
+      "answers": [
+        "HIKING"
+      ],
+      "provenance": "self-generated",
+      "method": "original vector geometry",
+      "sha256_svg_fragment": "f5edd0cef74c9d66f3e197692329e338db4b04992d5c1e7ecbdb84a63cbf96fa",
+      "legacy_image_replacement": true
+    },
+    {
+      "id": "hockey-puck",
+      "answers": [
+        "PUCK"
+      ],
+      "provenance": "self-generated",
+      "method": "original vector geometry",
+      "sha256_svg_fragment": "bf2b7f34895cb01fa971d5b1a281afe5c029b0cf58d65ed0cac1db11e9436c3a",
+      "legacy_image_replacement": true
+    },
+    {
+      "id": "home-silo",
+      "answers": [
+        "FARMHOUSE"
+      ],
+      "provenance": "self-generated",
+      "method": "original vector geometry",
+      "sha256_svg_fragment": "617d49c3147d87e0a3131f843d2528fb85336acdda729a2de4a350e1d00995b9",
+      "legacy_image_replacement": true
+    },
+    {
+      "id": "human",
+      "answers": [
+        "HUMAN",
+        "HUMANS",
+        "PERSON"
+      ],
+      "provenance": "self-generated",
+      "method": "original vector geometry",
+      "sha256_svg_fragment": "6882e1c9a68bfa771f433c3c40df4f7638a31aba531005a665c1360e1f2dfaab",
+      "legacy_image_replacement": true
+    },
+    {
+      "id": "human-male-board",
+      "answers": [
+        "BLACKBOARD"
+      ],
+      "provenance": "self-generated",
+      "method": "original vector geometry",
+      "sha256_svg_fragment": "4c03d75adf539fdf675d16d4dae9dcb506fbd2bae28442bea0f246b8421d4ff3",
+      "legacy_image_replacement": true
+    },
+    {
+      "id": "iron",
+      "answers": [
+        "IRON"
+      ],
+      "provenance": "self-generated",
+      "method": "original vector geometry",
+      "sha256_svg_fragment": "e91be777b2d278d9c4ac19b97d350a518c534a63d58d02a308ce74c0545c754f",
+      "legacy_image_replacement": true
+    },
+    {
+      "id": "karate",
+      "answers": [
+        "KARATE"
+      ],
+      "provenance": "self-generated",
+      "method": "original vector geometry",
+      "sha256_svg_fragment": "a0fbd3788a8524f6120436f175275a866abd4b8c6e858a78e77b01d472f24b04",
+      "legacy_image_replacement": true
+    },
+    {
+      "id": "kettle",
+      "answers": [
+        "KETTLE"
+      ],
+      "provenance": "self-generated",
+      "method": "original vector geometry",
+      "sha256_svg_fragment": "ba30bf8da188856a7773c076074a32e18d40c891d07b8407dfd42b01a59d2610",
+      "legacy_image_replacement": true
+    },
+    {
+      "id": "lamp",
+      "answers": [
+        "LAMP",
+        "LAMPS"
+      ],
+      "provenance": "self-generated",
+      "method": "original vector geometry",
+      "sha256_svg_fragment": "d601401068d7da315fed526d7e30af135e215f67572d48ca155cd76c54c63637",
+      "legacy_image_replacement": true
+    },
+    {
+      "id": "leek",
+      "answers": [
+        "LEEK",
+        "LEEKS"
+      ],
+      "provenance": "self-generated",
+      "method": "original vector geometry",
+      "sha256_svg_fragment": "29c66440a1c9c45d1cb897ecfc0587df4e08cbd0746fadf31a980e084ac7afbd",
+      "legacy_image_replacement": true
+    },
+    {
+      "id": "lighthouse",
+      "answers": [
+        "LIGHTHOUSE"
+      ],
+      "provenance": "self-generated",
+      "method": "original vector geometry",
+      "sha256_svg_fragment": "0b00cbcbf08f21e35d73e9c5524349d408e0c2b17879b2ea9c0095cfd22800fa",
+      "legacy_image_replacement": true
+    },
+    {
+      "id": "locker",
+      "answers": [
+        "LOCKER"
+      ],
+      "provenance": "self-generated",
+      "method": "original vector geometry",
+      "sha256_svg_fragment": "7d6c52fb8cb30158060971ca672e02da0f903a641115ee5a1f115996a8b63876",
+      "legacy_image_replacement": true
+    },
+    {
+      "id": "marker",
+      "answers": [
+        "MARKER"
+      ],
+      "provenance": "self-generated",
+      "method": "original vector geometry",
+      "sha256_svg_fragment": "430f47843ff7a877a5fb575a713e09ce2819105b9386e4c1be722c5e3a85c27c",
+      "legacy_image_replacement": true
+    },
+    {
+      "id": "mars",
+      "answers": [
+        "MARS"
+      ],
+      "provenance": "self-generated",
+      "method": "original vector geometry",
+      "sha256_svg_fragment": "4f40bfac9eee0bed91d09cb88917cb71d62458e11cfd5c6f3e7e9659bce7a212",
+      "legacy_image_replacement": true
+    },
+    {
+      "id": "molecule",
+      "answers": [
+        "MOLECULE"
+      ],
+      "provenance": "self-generated",
+      "method": "original vector geometry",
+      "sha256_svg_fragment": "03bb6c31ae930607d85c9d8037f0a1d1e254fe11e14348c9e05d6e98ae475e05",
+      "legacy_image_replacement": true
+    },
+    {
+      "id": "mountain",
+      "answers": [
+        "MOUNTAIN",
+        "PEAK"
+      ],
+      "provenance": "self-generated",
+      "method": "original vector geometry",
+      "sha256_svg_fragment": "161eb50a77a329ce3e826c103910cab97c36016883cdaf9f407569781c8c678f",
+      "legacy_image_replacement": false
+    },
+    {
+      "id": "mower",
+      "answers": [
+        "MOWER"
+      ],
+      "provenance": "self-generated",
+      "method": "original vector geometry",
+      "sha256_svg_fragment": "9ec13debebdadb8b98537ef6cccb15a9f5574a9fcc08f2f5fede45af4d50785d",
+      "legacy_image_replacement": true
+    },
+    {
+      "id": "muffin",
+      "answers": [
+        "MUFFIN",
+        "MUFFINS"
+      ],
+      "provenance": "self-generated",
+      "method": "original vector geometry",
+      "sha256_svg_fragment": "b863819c7ef77bc713f5026835f471fe3ce90df0c027f00d6f5be683ab4f2722",
+      "legacy_image_replacement": true
+    },
+    {
+      "id": "mustache",
+      "answers": [
+        "MOUSTACHE",
+        "MUSTACHE"
+      ],
+      "provenance": "self-generated",
+      "method": "original vector geometry",
+      "sha256_svg_fragment": "6a702c2004c7f5d7663632380dab94e39aca2b70ef16b2b5ae188e7992445656",
+      "legacy_image_replacement": true
+    },
+    {
+      "id": "oar",
+      "answers": [
+        "OAR"
+      ],
+      "provenance": "self-generated",
+      "method": "original vector geometry",
+      "sha256_svg_fragment": "cad8a88de9b082dc51b42ebfa9fcabe158efa312a6d47a5f178d11c6f683e361",
+      "legacy_image_replacement": true
+    },
+    {
+      "id": "passport",
+      "answers": [
+        "PASSPORT"
+      ],
+      "provenance": "self-generated",
+      "method": "original vector geometry",
+      "sha256_svg_fragment": "47723755676048c4a1300487cd1265e206f90641be17688e0cb69cadaa7796bc",
+      "legacy_image_replacement": true
+    },
+    {
+      "id": "people",
+      "answers": [
+        "PEOPLE"
+      ],
+      "provenance": "self-generated",
+      "method": "original vector geometry",
+      "sha256_svg_fragment": "92e3c0950d8f1cb3c479871c26e42ab41fe53ef75b7ea0e891349d892d19fa40",
+      "legacy_image_replacement": true
+    },
+    {
+      "id": "pier",
+      "answers": [
+        "PIER"
+      ],
+      "provenance": "self-generated",
+      "method": "original vector geometry",
+      "sha256_svg_fragment": "178a52f26e7723f3181f7b88eb253518a8b50b9195df5ea62d5c64a6d6132906",
+      "legacy_image_replacement": true
+    },
+    {
+      "id": "pillar",
+      "answers": [
+        "COLUMN",
+        "PILLAR"
+      ],
+      "provenance": "self-generated",
+      "method": "original vector geometry",
+      "sha256_svg_fragment": "6ec9e2f67eec7bb7fcd4fbc4922f196bd620b620e8a2f3f30222eb71a6503962",
+      "legacy_image_replacement": true
+    },
+    {
+      "id": "pinwheel",
+      "answers": [
+        "PINWHEEL",
+        "PINWHEELS"
+      ],
+      "provenance": "self-generated",
+      "method": "original vector geometry",
+      "sha256_svg_fragment": "3dc2c9854d46065a6bc0123c487531e8c71ecfd08bacf457f57fe9d3ec1ea3a8",
+      "legacy_image_replacement": true
+    },
+    {
+      "id": "pipe",
+      "answers": [
+        "PIPE",
+        "PIPES"
+      ],
+      "provenance": "self-generated",
+      "method": "original vector geometry",
+      "sha256_svg_fragment": "e2fb2290c87866dfe234cb29ee79b0de49f55f86c29b59fadaa0e2ca877d9d08",
+      "legacy_image_replacement": true
+    },
+    {
+      "id": "pirate",
+      "answers": [
+        "PIRATE"
+      ],
+      "provenance": "self-generated",
+      "method": "original vector geometry",
+      "sha256_svg_fragment": "42b5ff4c3c187fa15945d381643205287bf7c00b3af14629e53fef5af3cfb8b6",
+      "legacy_image_replacement": true
+    },
+    {
+      "id": "plain-rug",
+      "answers": [
+        "RUG"
+      ],
+      "provenance": "self-generated",
+      "method": "original vector geometry",
+      "sha256_svg_fragment": "6ee937ac3a5b841a9ef90c5e687dd8cc1cbfa2b1f00575057c02970e02f43390",
+      "legacy_image_replacement": true
+    },
+    {
+      "id": "pocket",
+      "answers": [
+        "POCKET",
+        "POCKETS"
+      ],
+      "provenance": "self-generated",
+      "method": "original vector geometry",
+      "sha256_svg_fragment": "54ddc841bae54751f756f0c013f0b93e59c9f75838a6324b730a787047dd6ac6",
+      "legacy_image_replacement": true
+    },
+    {
+      "id": "pool",
+      "answers": [
+        "POOL",
+        "POOLS"
+      ],
+      "provenance": "self-generated",
+      "method": "original vector geometry",
+      "sha256_svg_fragment": "81f94f06145d88618fce65c8c38c9842355e0dc858e426fc002cb322f6741403",
+      "legacy_image_replacement": true
+    },
+    {
+      "id": "pot",
+      "answers": [
+        "POT",
+        "POTS"
+      ],
+      "provenance": "self-generated",
+      "method": "original vector geometry",
+      "sha256_svg_fragment": "580877202f15701b4cbf5c996971a31fd16704601ce45b54c875a07045b40c8e",
+      "legacy_image_replacement": true
+    },
+    {
+      "id": "projector",
+      "answers": [
+        "PROJECTOR"
+      ],
+      "provenance": "self-generated",
+      "method": "original vector geometry",
+      "sha256_svg_fragment": "3f6570b352c7a3dabb7e9065589645872d7981a366fb7a85969d78d9b929f9f1",
+      "legacy_image_replacement": true
+    },
+    {
+      "id": "radiator",
+      "answers": [
+        "HEATER",
+        "RADIATOR"
+      ],
+      "provenance": "self-generated",
+      "method": "original vector geometry",
+      "sha256_svg_fragment": "85158da51fb7be922efc79cf8bd7cc869f9a3e8c908dcf46778396375178652f",
+      "legacy_image_replacement": true
+    },
+    {
+      "id": "rake",
+      "answers": [
+        "RAKE"
+      ],
+      "provenance": "self-generated",
+      "method": "original vector geometry",
+      "sha256_svg_fragment": "7ed4f45d714a24c0ccd158c2b5c9e52fa95a5bbc72ff647045404f4be7625db1",
+      "legacy_image_replacement": true
+    },
+    {
+      "id": "rat",
+      "answers": [
+        "RAT"
+      ],
+      "provenance": "self-generated",
+      "method": "original vector geometry",
+      "sha256_svg_fragment": "b211f1f9156a2bd236675e5b1835895bad2111b67635c1025a1af8a65a754a0d",
+      "legacy_image_replacement": false
+    },
+    {
+      "id": "remote",
+      "answers": [
+        "REMOTE"
+      ],
+      "provenance": "self-generated",
+      "method": "original vector geometry",
+      "sha256_svg_fragment": "7a85e422fa518b5493f42f87a060f018ebbade436c1214136b95e11b7428ad06",
+      "legacy_image_replacement": true
+    },
+    {
+      "id": "robber",
+      "answers": [
+        "ROBBER"
+      ],
+      "provenance": "self-generated",
+      "method": "original vector geometry",
+      "sha256_svg_fragment": "695ae0623057343945291e83498abade31d93f819ef6c3df8a2697986a2c1194",
+      "legacy_image_replacement": true
+    },
+    {
+      "id": "router",
+      "answers": [
+        "ROUTER"
+      ],
+      "provenance": "self-generated",
+      "method": "original vector geometry",
+      "sha256_svg_fragment": "785a531e7218808e6a6b59efd05b30aac1a8aced7d1bdf93820a5340052794a7",
+      "legacy_image_replacement": true
+    },
+    {
+      "id": "rug",
+      "answers": [
+        "CARPET"
+      ],
+      "provenance": "self-generated",
+      "method": "original vector geometry",
+      "sha256_svg_fragment": "29c974641876dc1d9bc59bc7e187e57011c71c9e3229830a2ac2b107aeddf3c8",
+      "legacy_image_replacement": true
+    },
+    {
+      "id": "sack",
+      "answers": [
+        "SACK",
+        "SACKS"
+      ],
+      "provenance": "self-generated",
+      "method": "original vector geometry",
+      "sha256_svg_fragment": "2b4d6bc9d6e5bed29a7d54ea19e1d134408ddde861f0f67c99a420c8b1a04216",
+      "legacy_image_replacement": true
+    },
+    {
+      "id": "safe",
+      "answers": [
+        "SAFE"
+      ],
+      "provenance": "self-generated",
+      "method": "original vector geometry",
+      "sha256_svg_fragment": "5e131d87def363a811dc064780a7d1d8be02fd2d0cc076dc833fe810237beab8",
+      "legacy_image_replacement": true
+    },
+    {
+      "id": "sausage",
+      "answers": [
+        "SAUSAGE"
+      ],
+      "provenance": "self-generated",
+      "method": "original vector geometry",
+      "sha256_svg_fragment": "ca846b7d9feeabdcfd6e4ee9e63432065d48625a2d13cea8125301b06295518b",
+      "legacy_image_replacement": true
+    },
+    {
+      "id": "saw-blade",
+      "answers": [
+        "BLADE"
+      ],
+      "provenance": "self-generated",
+      "method": "original vector geometry",
+      "sha256_svg_fragment": "cbdeb496490c38f84eed37d7a81ad35a148cca77dd72693af16bd34f5164e0ea",
+      "legacy_image_replacement": true
+    },
+    {
+      "id": "scale-bathroom",
+      "answers": [
+        "SCALE"
+      ],
+      "provenance": "self-generated",
+      "method": "original vector geometry",
+      "sha256_svg_fragment": "5d0179f407b399e9427395be1d47b1fff96b26c672cb1fa4583f65e568e5b003",
+      "legacy_image_replacement": true
+    },
+    {
+      "id": "seatbelt",
+      "answers": [
+        "SEATBELT",
+        "SEATBELTS"
+      ],
+      "provenance": "self-generated",
+      "method": "original vector geometry",
+      "sha256_svg_fragment": "d6dff3be1d6e3392ee4c16110c25c2dafe85335988f26b57b4c96df219d8eab7",
+      "legacy_image_replacement": true
+    },
+    {
+      "id": "seed",
+      "answers": [
+        "SEED",
+        "SEEDS"
+      ],
+      "provenance": "self-generated",
+      "method": "original vector geometry",
+      "sha256_svg_fragment": "ad7f3c3685deb992af8a27422d2671668d6b5a797d0f82daf887e59fd92334ee",
+      "legacy_image_replacement": true
+    },
+    {
+      "id": "seesaw",
+      "answers": [
+        "SEESAW",
+        "SEESAWS"
+      ],
+      "provenance": "self-generated",
+      "method": "original vector geometry",
+      "sha256_svg_fragment": "dacf4926d5feebbab6f1cdc8a61ad8afb5bfdf9c329a57cc3cf7513c84c331c5",
+      "legacy_image_replacement": true
+    },
+    {
+      "id": "server",
+      "answers": [
+        "SERVER"
+      ],
+      "provenance": "self-generated",
+      "method": "original vector geometry",
+      "sha256_svg_fragment": "63218bf3d9d0106bd3c4fcf8caf7ed0f791d84fbb2d0bf43899270f035f0453f",
+      "legacy_image_replacement": true
+    },
+    {
+      "id": "ship-wheel",
+      "answers": [
+        "HELM"
+      ],
+      "provenance": "self-generated",
+      "method": "original vector geometry",
+      "sha256_svg_fragment": "5a44ebc5b7530477a22f4f708e0d9feca5ab6a9e8f0d074e45d32a7ea815f1a0",
+      "legacy_image_replacement": true
+    },
+    {
+      "id": "shovel",
+      "answers": [
+        "SHOVEL",
+        "SPADE",
+        "SPADES"
+      ],
+      "provenance": "self-generated",
+      "method": "original vector geometry",
+      "sha256_svg_fragment": "ad2d3c5926c2ffc04da58c3f06599311f690a3d8c68702d6a5b7d9841c9bce35",
+      "legacy_image_replacement": true
+    },
+    {
+      "id": "silo",
+      "answers": [
+        "SILO"
+      ],
+      "provenance": "self-generated",
+      "method": "original vector geometry",
+      "sha256_svg_fragment": "71967c02286e58d6911ff6b156cd95a0b05a77984b75710a3cfd0230773a0062",
+      "legacy_image_replacement": true
+    },
+    {
+      "id": "slide",
+      "answers": [
+        "SLIDE"
+      ],
+      "provenance": "self-generated",
+      "method": "original vector geometry",
+      "sha256_svg_fragment": "962b5c1f565239f2648818129caa872222a22b1371751cf7fac25a825ad1865d",
+      "legacy_image_replacement": true
+    },
+    {
+      "id": "sofa-single",
+      "answers": [
+        "ARMCHAIR"
+      ],
+      "provenance": "self-generated",
+      "method": "original vector geometry",
+      "sha256_svg_fragment": "80e8aaf6b697cc3f2dcc381293f9ca4f652269f1533d95ea85bd9cb38db7cac8",
+      "legacy_image_replacement": true
+    },
+    {
+      "id": "spotlight",
+      "answers": [
+        "SPOTLIGHT"
+      ],
+      "provenance": "self-generated",
+      "method": "original vector geometry",
+      "sha256_svg_fragment": "56adea59d9813897754f19bd636d59ef655d998972cb5c053c6856244ba6d930",
+      "legacy_image_replacement": true
+    },
+    {
+      "id": "stocking",
+      "answers": [
+        "STOCKING"
+      ],
+      "provenance": "self-generated",
+      "method": "original vector geometry",
+      "sha256_svg_fragment": "367ed307b5a5194dcd06df431d63fb99a15d77210fbc454189a21c88928e3339",
+      "legacy_image_replacement": true
+    },
+    {
+      "id": "stomach",
+      "answers": [
+        "STOMACH"
+      ],
+      "provenance": "self-generated",
+      "method": "original vector geometry",
+      "sha256_svg_fragment": "bc03e954e1340df7c349b7d72d8609dffca71ba71f8e651ab1d0b03a74a4dd49",
+      "legacy_image_replacement": true
+    },
+    {
+      "id": "stool",
+      "answers": [
+        "STOOL"
+      ],
+      "provenance": "self-generated",
+      "method": "original vector geometry",
+      "sha256_svg_fragment": "474a0ec7dbd497c4e6361c5432b0416535ef835aac0f9fa6eb1fce15febe81f5",
+      "legacy_image_replacement": true
+    },
+    {
+      "id": "stove",
+      "answers": [
+        "OVEN",
+        "STOVE"
+      ],
+      "provenance": "self-generated",
+      "method": "original vector geometry",
+      "sha256_svg_fragment": "855ae29e95bbfe2123ec93ba75a8626f021302132ee6f2fc368ae6039283ea56",
+      "legacy_image_replacement": true
+    },
+    {
+      "id": "submarine",
+      "answers": [
+        "SUBMARINE"
+      ],
+      "provenance": "self-generated",
+      "method": "original vector geometry",
+      "sha256_svg_fragment": "7d8418a06f9053d80ecf0611e960d6ef527f3869819cecc76025dceb726a08eb",
+      "legacy_image_replacement": true
+    },
+    {
+      "id": "switch",
+      "answers": [
+        "SWITCH"
+      ],
+      "provenance": "self-generated",
+      "method": "original vector geometry",
+      "sha256_svg_fragment": "0290f78498e2cc1ec7c1da1515645cf3e982dfac23604d7e6de42ec85fd9c858",
+      "legacy_image_replacement": true
+    },
+    {
+      "id": "sword",
+      "answers": [
+        "SWORD"
+      ],
+      "provenance": "self-generated",
+      "method": "original vector geometry",
+      "sha256_svg_fragment": "4d9ecfcfa2bcc2e2b85dc21e1a39ac3761a4a1e3eb7eb7408de815908f0e67b8",
+      "legacy_image_replacement": true
+    },
+    {
+      "id": "table-furniture",
+      "answers": [
+        "TABLE"
+      ],
+      "provenance": "self-generated",
+      "method": "original vector geometry",
+      "sha256_svg_fragment": "09823e9244b9f5e6142812bad901d6d5fb9957bc08d72829ccf62a35b9c1fbbe",
+      "legacy_image_replacement": true
+    },
+    {
+      "id": "tanker-truck",
+      "answers": [
+        "TANKER"
+      ],
+      "provenance": "self-generated",
+      "method": "original vector geometry",
+      "sha256_svg_fragment": "c6137e3000295056077289bb4f899d6b64871b9f88310d82b370bfe82a894d65",
+      "legacy_image_replacement": true
+    },
+    {
+      "id": "toaster",
+      "answers": [
+        "TOASTER"
+      ],
+      "provenance": "self-generated",
+      "method": "original vector geometry",
+      "sha256_svg_fragment": "237f5043895933db21366934010cfbbe117f146a5222fcd84269568ab418e717",
+      "legacy_image_replacement": true
+    },
+    {
+      "id": "tray",
+      "answers": [
+        "TRAY"
+      ],
+      "provenance": "self-generated",
+      "method": "original vector geometry",
+      "sha256_svg_fragment": "714ef6be32ff6dec8ef228f79b6f616263cf583d4c62834f3d15d535a64bd911",
+      "legacy_image_replacement": true
+    },
+    {
+      "id": "tunnel",
+      "answers": [
+        "TUNNEL"
+      ],
+      "provenance": "self-generated",
+      "method": "original vector geometry",
+      "sha256_svg_fragment": "86a482cb7954ce346e95d7a4cbc1461b734cc85d869d0fcda4cd59893e70b4d2",
+      "legacy_image_replacement": true
+    },
+    {
+      "id": "vacuum",
+      "answers": [
+        "VACUUM"
+      ],
+      "provenance": "self-generated",
+      "method": "original vector geometry",
+      "sha256_svg_fragment": "72cd011e0d9d8084c3546e755262a07b37afdf55248ce82625eddb6beb4785c2",
+      "legacy_image_replacement": true
+    },
+    {
+      "id": "valve",
+      "answers": [
+        "VALVE"
+      ],
+      "provenance": "self-generated",
+      "method": "original vector geometry",
+      "sha256_svg_fragment": "4b655cda680c96a24e69c60e9f8422ea669196f0dcdb12203d196b22320047d6",
+      "legacy_image_replacement": true
+    },
+    {
+      "id": "walk",
+      "answers": [
+        "WALKING"
+      ],
+      "provenance": "self-generated",
+      "method": "original vector geometry",
+      "sha256_svg_fragment": "c932197460f804405d8b918f1542019b8e8091108a64c8bb28799f6cfdfa7fe4",
+      "legacy_image_replacement": true
+    },
+    {
+      "id": "wallet",
+      "answers": [
+        "WALLET"
+      ],
+      "provenance": "self-generated",
+      "method": "original vector geometry",
+      "sha256_svg_fragment": "b0bc24988e61c84aef7cee45b42e966b242c4bc6bfd7bb05b1b47505da73bcc6",
+      "legacy_image_replacement": true
+    },
+    {
+      "id": "wardrobe",
+      "answers": [
+        "WARDROBE"
+      ],
+      "provenance": "self-generated",
+      "method": "original vector geometry",
+      "sha256_svg_fragment": "c718f1e57112ddf8701c3756d5609e0a58cd9517646353dfdd1efb10a58baba0",
+      "legacy_image_replacement": true
+    },
+    {
+      "id": "warehouse",
+      "answers": [
+        "WAREHOUSE"
+      ],
+      "provenance": "self-generated",
+      "method": "original vector geometry",
+      "sha256_svg_fragment": "2d977d5cfc05209c0d4587e44f8ce3578bd5c2dc02a6679a14fc203c7eaecc2f",
+      "legacy_image_replacement": true
+    },
+    {
+      "id": "washing-machine",
+      "answers": [
+        "WASHER"
+      ],
+      "provenance": "self-generated",
+      "method": "original vector geometry",
+      "sha256_svg_fragment": "c17b3be30f95088682ede0325744dc44d67cef450f9ae4cf9579b2749b9a3d8f",
+      "legacy_image_replacement": true
+    },
+    {
+      "id": "water-pump",
+      "answers": [
+        "PUMP",
+        "PUMPS"
+      ],
+      "provenance": "self-generated",
+      "method": "original vector geometry",
+      "sha256_svg_fragment": "9fcf5cf5e22a83b07f528a977d717ac3f057edd5908c9d3538024ca6f5c798f6",
+      "legacy_image_replacement": true
+    },
+    {
+      "id": "waterfall",
+      "answers": [
+        "FALLS",
+        "WATERFALL"
+      ],
+      "provenance": "self-generated",
+      "method": "original vector geometry",
+      "sha256_svg_fragment": "46e34b9affdc3e1deca51bbe9a07a7225482019739a06d98314681cc91b8546e",
+      "legacy_image_replacement": true
+    },
+    {
+      "id": "whistle",
+      "answers": [
+        "WHISTLE"
+      ],
+      "provenance": "self-generated",
+      "method": "original vector geometry",
+      "sha256_svg_fragment": "51ddeb6e97d2ad98598666233228b408a56bfacad24ba241e16ebe7f1c95d4f2",
+      "legacy_image_replacement": true
+    },
+    {
+      "id": "window-shutter",
+      "answers": [
+        "SHUTTER"
+      ],
+      "provenance": "self-generated",
+      "method": "original vector geometry",
+      "sha256_svg_fragment": "4cf9e2af91324b17983c85266c7ee716ce7e3b329f911df4b751e6fa5cf8d784",
+      "legacy_image_replacement": true
+    },
+    {
+      "id": "windsock",
+      "answers": [
+        "WINDSOCK",
+        "WINDSOCKS"
+      ],
+      "provenance": "self-generated",
+      "method": "original vector geometry",
+      "sha256_svg_fragment": "a474e1699eac78b02bf11c078d3dbaf0d4f62292a3e8a08c55b327396a4b343d",
+      "legacy_image_replacement": true
+    },
+    {
+      "id": "yarn",
+      "answers": [
+        "YARN"
+      ],
+      "provenance": "self-generated",
+      "method": "original vector geometry",
+      "sha256_svg_fragment": "055a0d0d75736096147601406eb56bf003e62a21c62ec6dc8737ee53d556412d",
+      "legacy_image_replacement": false
+    },
+    {
+      "id": "yoga",
+      "answers": [
+        "YOGA"
+      ],
+      "provenance": "self-generated",
+      "method": "original vector geometry",
+      "sha256_svg_fragment": "110a673b81c47a43531c8bab6608fbf87d4058f58304f7b1b19d889face40ae6",
+      "legacy_image_replacement": true
+    },
+    {
+      "id": "yurt",
+      "answers": [
+        "YURT"
+      ],
+      "provenance": "self-generated",
+      "method": "original vector geometry",
+      "sha256_svg_fragment": "755c38cf24849f804365ac4f739b5b13f6acb000338248d44b5d3d5e266a4c33",
+      "legacy_image_replacement": true
+    }
+  ]
+}
