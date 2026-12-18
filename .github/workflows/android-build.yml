@@ -2,7 +2,7 @@ name: Android APK and AAB
 
 on:
   push:
-    branches: [main, master, feature3.0]
+    branches: [main, master, feature3.0, feature5.0]
   pull_request:
     branches: [main, master]
   workflow_dispatch:
@@ -12,6 +12,8 @@ permissions:
 
 jobs:
   build:
+    # Feature 5.0 builds only when explicitly requested via [build] or manual dispatch.
+    if: github.ref != 'refs/heads/feature5.0' || github.event_name != 'push' || contains(github.event.head_commit.message, '[build]')
     runs-on: ubuntu-latest
     timeout-minutes: 35
 
