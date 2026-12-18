@@ -12957,21 +12957,7 @@ function startApp(words, dances, moves) {
   function titleTiles() {
     const row = (text, size, shift) =>
       h('div', { class: 'row' }, text.split('').map((c, i) => h('span', { class: 'tt ' + size + ' t' + ((i + shift) % 3) }, c)));
-    let taps = 0;
-    let firstTap = 0;
-    function tapLogo() {
-      if (game || sheet || !window.PuzzleAds) return;
-      const now = performance.now();
-      if (taps === 0 || now - firstTap > 3000) {
-        taps = 0;
-        firstTap = now;
-      }
-      if (++taps === 5) {
-        taps = 0;
-        window.PuzzleAds.diagnostics();
-      }
-    }
-    return h('div', { class: 'title', onclick: tapLogo, style: 'touch-action: manipulation' }, row('CROSSWORD', 'sm', 0), row('TIME', 'lg', 1));
+    return h('div', { class: 'title' }, row('CROSSWORD', 'sm', 0), row('TIME', 'lg', 1));
   }
 
   function homeScreen() {

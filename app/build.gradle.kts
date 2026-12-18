@@ -20,7 +20,7 @@ android {
         applicationId = "crosswordtime.magicapp"
         minSdk = 24
         targetSdk = 36
-        versionCode = providers.gradleProperty("playVersionCode").orElse("19").get().toInt()
+        versionCode = providers.gradleProperty("playVersionCode").orElse("20").get().toInt()
         versionName = "1.1"
 
         testInstrumentationRunner =
@@ -34,15 +34,13 @@ android {
     buildTypes {
         debug {
             manifestPlaceholders["analyticsDeactivated"] = true
-            buildConfigField("boolean", "SHOW_AD_DIAGNOSTICS", "true")
             manifestPlaceholders["adMobAppId"] = sampleAdMobAppId
             buildConfigField("String", "ADMOB_INTERSTITIAL_ID", "\"$sampleInterstitialId\"")
         }
         release {
-            val diagnostics = providers.gradleProperty("showAdDiagnostics").orNull == "true"
-            // Internal diagnostic releases must not contribute to production reports.
-            manifestPlaceholders["analyticsDeactivated"] = diagnostics
-            buildConfigField("boolean", "SHOW_AD_DIAGNOSTICS", diagnostics.toString())
+            val internalTest = providers.gradleProperty("showAdDiagnostics").orNull == "true"
+            // Internal releases using the legacy diagnostics flag must not contribute to production reports.
+            manifestPlaceholders["analyticsDeactivated"] = internalTest
             manifestPlaceholders["adMobAppId"] = releaseAdMobAppId.ifEmpty { sampleAdMobAppId }
             buildConfigField("String", "ADMOB_INTERSTITIAL_ID", "\"$releaseInterstitialId\"")
             isMinifyEnabled = false
