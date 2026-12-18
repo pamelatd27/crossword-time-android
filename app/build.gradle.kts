@@ -20,7 +20,7 @@ android {
         applicationId = "crosswordtime.magicapp"
         minSdk = 24
         targetSdk = 36
-        versionCode = providers.gradleProperty("playVersionCode").orElse("20").get().toInt()
+        versionCode = providers.gradleProperty("playVersionCode").orElse("21").get().toInt()
         versionName = "1.1"
 
         testInstrumentationRunner =
